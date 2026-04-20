@@ -1,0 +1,172 @@
+/* main.css - versión depurada
+   Contiene estilos base, componentes y slider accesible.
+   TODO: migrar imágenes a WebP y quitar comentarios históricos. */
+
+:root { --madera-oscura:#4e2e0e; --madera-media:#a67c52; --madera-clara:#e6ccb2; --madera-fondo:#f5ede3; --blanco:#fff; --sombra:0 4px 24px rgba(80,50,20,0.10); --transicion:.2s; }
+
+/* Tipografía y layout global */
+body { margin:0; font-family:'Segoe UI',Arial,sans-serif; background:var(--madera-fondo) url('https://www.transparenttextures.com/patterns/wood-pattern.png'); color:var(--madera-oscura); min-height:100vh; }
+header { background:linear-gradient(90deg,var(--madera-media) 0%,var(--madera-clara) 100%); box-shadow:var(--sombra); padding:1.2rem 0 1rem; border-bottom:4px solid var(--madera-oscura); position:sticky; top:0; z-index:10; }
+.header-content { max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:0 1.5rem; }
+h1 { font-family:'Georgia',serif; color:var(--madera-oscura); letter-spacing:2px; margin:0; text-shadow:1px 1px 0 var(--madera-clara); font-size:2rem; }
+nav { display:flex; gap:1.2em; }
+nav a { color:var(--madera-oscura); text-decoration:none; font-weight:bold; padding:.5em 1em; border-radius:6px; transition:background var(--transicion), color var(--transicion); font-size:1.1em; }
+nav a:hover, nav a.active { background:var(--madera-clara); }
+.menu-toggle { display:none; background:none; border:none; font-size:2em; color:var(--madera-oscura); cursor:pointer; }
+@media (max-width:700px){ .header-content{flex-direction:column;align-items:flex-start;gap:.5em;} nav{flex-direction:column;width:100%;gap:.5em;display:none;} nav.open{display:flex;} .menu-toggle{display:block; align-self:flex-end;} }
+main { max-width:1100px; margin:2rem auto; background:rgba(255,255,255,.96); border-radius:16px; box-shadow:var(--sombra); padding:2.5rem 2rem; }
+section { margin-bottom:2.5rem; }
+h2,h3 { color:var(--madera-media); font-family:'Georgia',serif; margin-top:0; }
+footer { background:var(--madera-media); color:var(--blanco); text-align:center; padding:1.2rem 0; border-top:4px solid var(--madera-oscura); margin-top:2rem; font-size:1.1em; }
+
+/* Cards */
+.card { background:var(--madera-clara); border-radius:12px; box-shadow:var(--sombra); padding:1.5rem; margin-bottom:1.5rem; transition:transform var(--transicion); }
+.card:hover { transform:translateY(-4px) scale(1.02); }
+
+/* Figuras generales */
+figure { display:inline-block; margin:1em 2em 1em 0; background:var(--blanco); border-radius:10px; box-shadow:0 2px 8px rgba(80,50,20,.07); padding:1em; }
+figure img { border-radius:8px; border:2px solid var(--madera-media); width:180px; height:180px; object-fit:cover; }
+figcaption { color:var(--madera-media); font-size:1em; margin-top:.5em; text-align:center; }
+
+/* Productos */
+.productos-grid { display:flex; flex-wrap:wrap; gap:2rem; justify-content:center; margin-top:1.5rem; }
+.producto-tarjeta { background:var(--blanco); border-radius:14px; box-shadow:0 2px 12px rgba(80,50,20,.10); padding:1.2rem 1.2rem 1.5rem; width:260px; display:flex; flex-direction:column; align-items:center; transition:transform var(--transicion), box-shadow var(--transicion); position:relative; }
+.producto-tarjeta:hover { transform:translateY(-6px) scale(1.03); box-shadow:0 6px 24px rgba(80,50,20,.16); }
+.producto-tarjeta img { width:120px; height:120px; object-fit:cover; border-radius:10px; border:2px solid var(--madera-media); margin-bottom:1em; background:var(--madera-clara); }
+.producto-tarjeta h3 { margin:.2em 0 .5em; font-size:1.2em; color:var(--madera-oscura); }
+.producto-tarjeta .precio { font-size:1.1em; color:var(--madera-media); font-weight:bold; margin-bottom:.7em; }
+.producto-tarjeta .estado { display:inline-block; padding:.3em 1em; border-radius:20px; font-size:.95em; margin-bottom:1em; font-weight:600; }
+.producto-tarjeta .estado.disponible { background:#e6ffe6; color:#217a21; border:1px solid #b2e6b2; }
+.producto-tarjeta .estado.agotado { background:#ffe6e6; color:#a12a2a; border:1px solid #e6b2b2; }
+.producto-tarjeta.agotado { opacity:.7; }
+.btn-solicitar { background:var(--madera-media); color:var(--blanco); border:none; padding:.7em 1.5em; border-radius:6px; font-size:1em; font-weight:bold; cursor:pointer; transition:background var(--transicion), transform var(--transicion); margin-top:auto; }
+.btn-solicitar:hover:enabled { background:var(--madera-oscura); transform:scale(1.06); }
+.btn-solicitar:disabled { background:#ccc; color:#fff; cursor:not-allowed; }
+@media (max-width:900px){ .productos-grid{gap:1.2rem;} .producto-tarjeta{width:90vw; max-width:340px;} }
+
+/* Formulario */
+form { background:var(--madera-clara); padding:1.5rem; border-radius:10px; box-shadow:0 2px 8px rgba(80,50,20,.07); margin-bottom:1.5rem; }
+form label { font-weight:bold; color:var(--madera-oscura); }
+form input, form textarea { width:100%; padding:.6em; margin-top:.3em; margin-bottom:1em; border:1px solid var(--madera-media); border-radius:5px; background:#fff8f0; color:var(--madera-oscura); font-size:1em; }
+form button { background:var(--madera-media); color:var(--blanco); border:none; padding:.8em 1.7em; border-radius:5px; font-size:1em; cursor:pointer; transition:background var(--transicion); }
+form button:hover { background:var(--madera-oscura); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width:10px; background:var(--madera-clara); }
+::-webkit-scrollbar-thumb { background:var(--madera-media); border-radius:5px; }
+
+/* WhatsApp botón */
+.whatsapp-float { position:fixed; width:60px; height:60px; bottom:24px; right:24px; background:#25d366; color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2.6em; box-shadow:0 4px 16px rgba(0,0,0,.18); z-index:9999; transition:background .2s, transform .2s; }
+.whatsapp-float:hover { background:#128c7e; transform:scale(1.08); }
+.whatsapp-float img { width:36px; height:36px; }
+
+/* Carrito */
+.carrito-btn { background:none; border:none; position:relative; margin-left:1em; cursor:pointer; font-size:1.5em; display:flex; align-items:center; transition:transform var(--transicion); }
+.carrito-btn:active { transform:scale(.95); }
+.carrito-icon { font-size:1.3em; }
+.carrito-contador { background:#a12a2a; color:#fff; border-radius:50%; font-size:.85em; padding:.1em .5em; position:absolute; top:-8px; right:-10px; min-width:1.2em; text-align:center; font-weight:bold; box-shadow:0 1px 4px rgba(0,0,0,.12); }
+.carrito-panel { display:none; position:fixed; top:0; right:0; width:340px; max-width:95vw; height:100vh; background:var(--blanco); box-shadow:-4px 0 24px rgba(80,50,20,.18); z-index:1000; animation:slideInCarrito .3s; }
+.carrito-panel.abierto { display:block; }
+.carrito-panel-contenido { padding:2em 1.2em 1.2em; height:100%; display:flex; flex-direction:column; position:relative; }
+.carrito-cerrar { background:none; border:none; font-size:2em; color:var(--madera-oscura); position:absolute; top:10px; right:18px; cursor:pointer; }
+.carrito-lista { flex:1 1 auto; overflow-y:auto; margin-bottom:1em; min-height:80px; max-height:calc(100vh - 230px); }
+.carrito-total { font-weight:bold; font-size:1.1em; color:var(--madera-media); margin-bottom:.7em; background:#f7f2ec; padding:.7em 0 .7em 0; border-radius:6px; position:sticky; bottom:60px; z-index:2; }
+.carrito-enviar { background:var(--madera-media); color:var(--blanco); border:none; padding:.8em 1.5em; border-radius:6px; font-size:1em; font-weight:bold; cursor:pointer; transition:background var(--transicion); width:100%; position:sticky; bottom:0; z-index:3; margin-top:.5em; }
+.carrito-enviar:hover { background:var(--madera-oscura); }
+@keyframes slideInCarrito { from{ right:-400px; opacity:0;} to{ right:0; opacity:1;} }
+
+/* Slider accesible */
+.slider-layout[role="region"] { display:flex; flex-wrap:wrap; gap:2rem; align-items:stretch; justify-content:center; }
+.slider-galeria[data-slider] { position:relative; flex:1 1 640px; max-width:900px; background:#fff; border-radius:1.2rem; box-shadow:var(--sombra); overflow:hidden; display:flex; align-items:center; min-height:360px; }
+.slider-fotos#slider-pista { display:flex; width:100%; transition:transform .6s cubic-bezier(.77,0,.18,1); }
+.slider-item { min-width:100%; padding:1.2rem 1rem 2.4rem; display:flex; flex-direction:column; align-items:center; position:relative; }
+.slider-item img { max-width:70%; aspect-ratio:3/4; height:auto; object-fit:contain; transition:transform .5s; }
+.slider-item figcaption { position:static; margin-top:.8rem; background:rgba(0,0,0,.55); color:#fff; padding:.35em 1em; border-radius:.6em; font-size:.9em; letter-spacing:.5px; box-shadow:0 2px 6px rgba(0,0,0,.25); max-width:90%; text-align:center; }
+.slider-btn.prev, .slider-btn.next {
+   --btn-bg:linear-gradient(135deg,var(--madera-media) 0%, var(--madera-clara) 70%);
+   --btn-border:rgba(78,46,14,.55);
+   width:54px;height:54px;font-size:1.9rem;display:flex;align-items:center;justify-content:center; border:2px solid var(--btn-border); cursor:pointer; position:absolute; top:50%; transform:translateY(-50%); border-radius:14px; backdrop-filter:blur(4px); background:var(--btn-bg); color:var(--madera-oscura); box-shadow:0 4px 14px rgba(0,0,0,.18); opacity:0; transition:opacity .35s, transform .35s, box-shadow .3s; }
+.slider-btn.prev { left:10px; } .slider-btn.next { right:10px; }
+.slider-galeria[data-slider]:hover .slider-btn.prev, .slider-galeria[data-slider]:hover .slider-btn.next, .slider-btn.prev:focus-visible, .slider-btn.next:focus-visible { opacity:1; }
+.slider-btn.prev:hover, .slider-btn.next:hover { transform:translateY(-50%) scale(1.08); box-shadow:0 6px 20px rgba(0,0,0,.28); }
+.slider-btn.prev:active, .slider-btn.next:active { transform:translateY(-50%) scale(.95); }
+.slider-btn.prev:focus-visible, .slider-btn.next:focus-visible { outline:3px solid var(--madera-media); outline-offset:3px; box-shadow:0 0 0 5px rgba(166,124,82,.35); }
+@media (max-width:640px){ .slider-btn.prev, .slider-btn.next { width:48px; height:48px; font-size:1.6rem; } }
+
+/* Hotzones invisibles para facilitar clic (amplían el área sin cambiar diseño) */
+.slider-galeria[data-slider]::before,
+.slider-galeria[data-slider]::after {
+   content:""; position:absolute; top:0; width:20%; height:100%; z-index:2; pointer-events:auto; }
+.slider-galeria[data-slider]::before { left:0; }
+.slider-galeria[data-slider]::after { right:0; }
+/* Permitimos que los botones sigan recibiendo el clic encima */
+.slider-btn { z-index:3; }
+.slider-indicadores { position:absolute; bottom:.6rem; left:50%; transform:translateX(-50%); display:flex; gap:.55rem; z-index:4; }
+.slider-indicadores button { width:14px; height:14px; border-radius:50%; border:none; background:#c7c7c7; cursor:pointer; padding:0; transition:background .25s, transform .25s; }
+.slider-indicadores button[aria-selected="true"] { background:var(--madera-media); transform:scale(1.15); }
+.slider-indicadores button:focus-visible { outline:2px solid var(--madera-oscura); outline-offset:2px; }
+.slider-descripcion { flex:1 1 240px; max-width:360px; background:#faf7f3; border-radius:1rem; box-shadow:var(--sombra); padding:1.8rem 1.4rem; display:flex; flex-direction:column; justify-content:center; position:relative; }
+.slider-galeria:focus-within .slider-item img { transform:scale(1.02); }
+@media (max-width:980px){ .slider-descripcion{order:2; max-width:100%;} .slider-galeria[data-slider]{order:1;} }
+@media (max-width:640px){ .slider-btn.prev,.slider-btn.next{ width:42px; height:42px; font-size:1.6rem;} .slider-item img{ max-width:82%; } .slider-item{ padding:1rem .5rem 2.1rem; } }
+
+/* Utilidades */
+.hidden { position:absolute !important; width:1px !important; height:1px !important; overflow:hidden !important; clip:rect(1px,1px,1px,1px); white-space:nowrap !important; }
+
+/* Buscador de productos */
+.buscador-productos { display:flex; flex-direction:column; gap:.4rem; margin-top:.6rem; margin-bottom:1.2rem; }
+.buscador-productos input { padding:.7em 1em; border:2px solid var(--madera-media); border-radius:10px; font-size:1em; background:#fff8f0; color:var(--madera-oscura); box-shadow:0 2px 6px rgba(80,50,20,.07) inset; transition:border-color .25s, box-shadow .25s; }
+.buscador-productos input:focus { outline:none; border-color:var(--madera-oscura); box-shadow:0 0 0 3px rgba(166,124,82,.35); }
+.resultado-busqueda { min-height:1.1em; }
+
+/* Centrado específico del título de la galería */
+#galeria-titulo { text-align:center; }
+
+/* =========================
+    Overrides uniformidad slider
+    Objetivo: que TODAS las imágenes (incluida la primera) tengan mismas proporciones visuales, centradas.
+    Ajusta max-width y max-height para evitar que una imagen alta o ancha rompa la armonía. */
+.slider-item { justify-content:center; }
+.slider-item img {
+   max-width:clamp(240px,55%,360px); /* limita crecimiento excesivo en pantallas grandes */
+   max-height:420px;                /* altura máxima consistente */
+   width:auto; height:auto;         /* respeta proporción natural */
+   aspect-ratio:auto;               /* anula ratio forzado previo */
+   object-fit:contain;              /* no recorta la botella; mantiene espacio libre si sobra */
+   display:block; margin-inline:auto; /* centrado horizontal explícito */
+}
+@media (max-width:640px){
+   .slider-item img {
+      max-width:clamp(180px,70%,300px);
+      max-height:360px;
+   }
+}
+
+/* Fix centrado: el padding lateral hacía que cada slide midiera >100% (content-box) y producía desalineación al hacer translateX(-n*100%).
+    Usamos flex-basis fijo (0 0 100%) + box-sizing:border-box para que el ancho total (padding incluido) sea exactamente 100%. */
+.slider-fotos#slider-pista { display:flex; }
+.slider-item { flex:0 0 100%; box-sizing:border-box; padding:1.2rem 0 4.2rem; }
+@media (max-width:640px){ .slider-item { padding:1rem 0 4rem; } }
+
+/* Remueve estilos de figure globales dentro del slider para evitar ensanchar primeros ítems respecto a los siguientes */
+.slider-galeria .slider-item {
+   margin:0; /* quita margen inline-block heredado del estilo general figure */
+   background:transparent; /* evita fondo distinto que engañe visualmente */
+   box-shadow:none; /* quita sombra adicional que puede dar sensación de offset */
+   border:none; /* border del figure no es necesario aquí */
+}
+
+/* Debug opcional (activar si quieres ver límites de cada slide)
+.slider-item { outline:1px dashed #bbb; }
+*/
+
+/* (Si quisieras que llenen el espacio recortando ligeramente, cambia object-fit:contain -> cover) */
+
+/* Tamaño especial +7% solo para Ron Caldas (primer slide) */
+.slider-item[data-titulo="Ron Caldas"] img {
+   /* ~10% mayor que el baseline (240px,55%,360px) */
+   max-width:clamp(264px,60.5%,396px);
+}
+@media (max-width:640px){
+   .slider-item[data-titulo="Ron Caldas"] img { max-width:clamp(198px,76.5%,330px); }
+}
